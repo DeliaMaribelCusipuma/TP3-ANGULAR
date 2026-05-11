@@ -1,0 +1,76 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Productos Destacados</h2>
+
+  <div class="row">
+
+    <div class="col-md-4 mb-4" *ngFor="let p of productos">
+
+      <div class="card h-100 shadow-sm text-center">
+
+        <img [src]="p.img"
+             class="card-img-top"
+             style="height: 150px; object-fit: cover;">
+
+        <div class="card-body">
+
+          <h5 class="card-title">{{ p.nombre }}</h5>
+          <p class="card-text">{{ p.descripcion }}</p>
+          <p><b>$ {{ p.precio }}</b></p>
+
+          <button class="btn btn-primary w-100"
+                  (click)="agregarAlCarrito(p)">
+            Agregar al carrito
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <hr>
+
+  <!-- BOTÓN CARRITO -->
+  <button class="btn btn-dark"
+          (click)="abrirCarrito()">
+    🛒 Ver carrito ({{ carrito.length }})
+  </button>
+
+  <!-- 🔥 MODAL SIMPLE CON BOOTSTRAP STYLE -->
+  <div *ngIf="mostrarModal"
+       class="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center"
+       style="background: rgba(0,0,0,0.5);">
+
+    <div class="bg-white p-4 rounded shadow" style="width: 300px;">
+
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5>🛒 Carrito</h5>
+        <button class="btn btn-danger btn-sm"
+                (click)="cerrarCarrito()">X</button>
+      </div>
+
+      <div *ngIf="carrito.length === 0">
+        Carrito vacío
+      </div>
+
+      <div *ngFor="let c of carrito" class="mb-1">
+        {{ c.nombre }} - ${{ c.precio }}
+      </div>
+
+      <hr>
+
+      <h6>Total: ${{ total }}</h6>
+
+      <button class="btn btn-secondary w-100 mt-2"
+              (click)="cerrarCarrito()">
+        Cerrar
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,40 @@
+<div class="container mt-4">
+
+  <h2 class="mb-3">🧠 Juego de Memoria</h2>
+
+  <div class="mb-2">
+    <button class="btn btn-success me-2" (click)="iniciar()">INICIAR</button>
+    <button class="btn btn-warning" (click)="reiniciar()">REINICIAR</button>
+  </div>
+
+  <p>Intentos: <b>{{ intentos }}</b></p>
+
+  <div *ngIf="victoria" class="alert alert-success text-center">
+    🎉 ¡Ganaste!
+  </div>
+
+  <!-- 🔥 GRID BOOTSTRAP 4x3 -->
+  <div class="row g-3">
+
+    <div class="col-3" *ngFor="let c of cartas">
+
+      <div class="card h-100 text-center carta"
+           (click)="seleccionar(c)">
+
+        <!-- TAPADA -->
+        <img *ngIf="!c.volteada && !c.encontrada"
+             src="tapada.webp"
+             class="card-img-top img-card">
+
+        <!-- DESTAPADA -->
+        <img *ngIf="c.volteada || c.encontrada"
+             [src]="c.imagen"
+             class="card-img-top img-card">
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

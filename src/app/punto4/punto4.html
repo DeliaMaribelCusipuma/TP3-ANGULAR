@@ -1,0 +1,239 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">📚 Inscripción a Cursos</h2>
+
+  <div class="card p-4 shadow">
+
+    <!-- DNI -->
+    <div class="mb-3">
+
+      <label>DNI</label>
+
+      <input type="text"
+             class="form-control"
+             [(ngModel)]="inscripcion.dni">
+
+      <div class="text-danger mt-1"
+           *ngIf="errorDni">
+
+        {{ errorDni }}
+
+      </div>
+
+    </div>
+
+    <!-- EMAIL -->
+    <div class="mb-3">
+
+      <label>Email</label>
+
+      <input type="email"
+             class="form-control"
+             [(ngModel)]="inscripcion.email">
+
+      <div class="text-danger mt-1"
+           *ngIf="errorEmail">
+
+        {{ errorEmail }}
+
+      </div>
+
+    </div>
+
+    <!-- CURSO -->
+    <div class="mb-3">
+
+      <label>Curso</label>
+
+      <input type="text"
+             class="form-control"
+             [(ngModel)]="inscripcion.curso">
+
+      <div class="text-danger mt-1"
+           *ngIf="errorCurso">
+
+        {{ errorCurso }}
+
+      </div>
+
+    </div>
+
+    <!-- PRECIO -->
+    <div class="mb-3">
+
+      <label>Precio</label>
+
+      <input type="number"
+             class="form-control"
+             [(ngModel)]="inscripcion.precio"
+             (input)="calcularTotal()">
+
+      <div class="text-danger mt-1"
+           *ngIf="errorPrecio">
+
+        {{ errorPrecio }}
+
+      </div>
+
+    </div>
+
+    <!-- CATEGORIA -->
+    <div class="mb-3">
+
+      <label>Categoría Alumno</label>
+
+      <select class="form-select"
+              [(ngModel)]="inscripcion.categoriaAlumno"
+              (change)="calcularTotal()">
+
+        <option value="">Seleccione</option>
+
+        <option value="1">
+          Estudiante
+        </option>
+
+        <option value="2">
+          Egresado
+        </option>
+
+        <option value="3">
+          Particular
+        </option>
+
+      </select>
+
+      <div class="text-danger mt-1"
+           *ngIf="errorCategoria">
+
+        {{ errorCategoria }}
+
+      </div>
+
+    </div>
+
+    <!-- FECHA -->
+    <div class="mb-3">
+
+      <label>Fecha</label>
+
+      <input type="date"
+             class="form-control"
+             [(ngModel)]="inscripcion.fechaInscripcion">
+
+      <div class="text-danger mt-1"
+           *ngIf="errorFecha">
+
+        {{ errorFecha }}
+
+      </div>
+
+    </div>
+
+    <!-- TOTAL -->
+    <div *ngIf="inscripcion.precio && inscripcion.categoriaAlumno"
+         class="alert alert-success">
+
+      💲 Total:
+      <b>{{ total | currency }}</b>
+
+    </div>
+
+    <!-- BOTON -->
+    <button class="btn btn-primary"
+            (click)="registrar()">
+
+      REGISTRAR
+
+    </button>
+
+  </div>
+
+  <!-- TABLA -->
+  <div class="mt-5">
+
+    <h3>📋 Inscripciones</h3>
+
+    <table class="table table-bordered table-striped">
+
+      <thead class="table-dark">
+
+        <tr>
+          <th>DNI</th>
+          <th>Email</th>
+          <th>Curso</th>
+          <th>Categoría</th>
+          <th>Fecha</th>
+          <th>Total</th>
+          <th>Acción</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let i of service.obtener(); let idx = index">
+
+          <td>{{ i.dni }}</td>
+
+          <td>{{ i.email }}</td>
+
+          <td>{{ i.curso }}</td>
+
+          <td>
+            {{
+              i.categoriaAlumno == '1'
+              ? 'Estudiante'
+              : i.categoriaAlumno == '2'
+              ? 'Egresado'
+              : 'Particular'
+            }}
+          </td>
+
+          <td>
+            {{ i.fechaInscripcion | date:'dd/MM/yyyy' }}
+          </td>
+
+          <td>
+            {{ i.total | currency }}
+          </td>
+
+          <td>
+
+            <button class="btn btn-danger btn-sm"
+                    (click)="eliminar(idx)">
+
+              Eliminar
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- RESUMEN -->
+  <div class="card mt-4 p-3 shadow">
+
+    <h4>📊 Resumen</h4>
+
+    <p>Estudiantes: {{ estudiantes }}</p>
+
+    <p>Egresados: {{ egresados }}</p>
+
+    <p>Particulares: {{ particulares }}</p>
+
+    <hr>
+
+    <h5>
+      Total General:
+      {{ totalGeneral | currency }}
+    </h5>
+
+  </div>
+
+</div>
